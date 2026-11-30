@@ -1,6 +1,7 @@
-HTTP 401
+HTTP 403
 {
-  "message": "Bad credentials",
-  "documentation_url": "https://docs.github.com/rest",
-  "status": "401"
+  "message": "Resource not accessible by integration",
+  "documentation_url": "https://docs.github.com/rest/repos/repos#replace-all-repository-topics",
+  "status": "403"
 }
+
