@@ -12,15 +12,15 @@ DeepSeek Harness 插件：把已安装插件的**斜杠命令说明**翻成中�
 
 安装前，命令列表右侧显示的是插件源码里的英文原文：
 
-![安装前：命令列表右侧为英文说明](https://files.catbox.moe/aqmley.png)
+![安装前：命令列表右侧为英文说明](docs/images/before.png)
 
 运行 `/cmd-zh` 并按 unlag 刷新（或重启）后：
 
-![安装后：命令列表右侧为中文说明](https://files.catbox.moe/o8pqdt.png)
+![安装后：命令列表右侧为中文说明](docs/images/after.png)
 
 对比里能看到 `/cmd-zh` 自己也在列表中，说明它只多占一行，其它条目只是换了说明文字。
 
-> 两张截图托管在 catbox.moe；若外链失效，用自己的截图替换上面的图片地址即可。
+> 截图存放在仓库的 `docs/images/`，插件市场通过根目录的 `screenshots.json` 引用。
 
 ## 安装
 
