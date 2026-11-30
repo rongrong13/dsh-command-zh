@@ -1,7 +1,7 @@
 {
   "name": "dsh-command-zh",
   "version": "0.1.0",
-  "description": "Translate the descriptions of installed slash commands into Chinese and write them back into the owning plugins, using the Harness's own model.",
+  "description": "DSH plugin that translates the slash-command descriptions of installed plugins into Simplified Chinese and writes them back in place, so the / command menu reads in Chinese.",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -12,7 +12,7 @@
     "index.js",
     "cordis.patch.yml",
     "locale/*.json",
-    "docs",
+    "docs/DETAIL.md",
     "icon.svg",
     "README.md"
   ],
@@ -20,10 +20,26 @@
     "dsh",
     "dsh-plugin",
     "dsh-bundle",
+    "dsh-command",
     "chinese",
+    "zh-cn",
     "i18n",
-    "commands"
+    "localization",
+    "translate",
+    "translation",
+    "slash-command",
+    "command-description",
+    "command-menu"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rongrong13/dsh-command-zh.git"
+  },
+  "homepage": "https://github.com/rongrong13/dsh-command-zh#readme",
+  "bugs": {
+    "url": "https://github.com/rongrong13/dsh-command-zh/issues"
+  },
+  "author": "rongrong13",
   "license": "MIT",
   "dsh": {
     "bundle": {

@@ -2,6 +2,10 @@
 
 DeepSeek Harness 插件：把已安装插件的**斜杠命令说明**翻成中文并写回插件文件，让输入 `/` 的候选列表右侧显示中文。
 
+**In English** — a DSH plugin that translates the slash-command descriptions of installed plugins into Simplified Chinese and writes them back into the owning plugin files, so the `/` command menu reads in Chinese. Re-running it after a plugin upgrade restores the Chinese text with zero tokens, because translations are cached.
+
+**想找这个插件时**：DSH 插件 · 命令说明中文 · 斜杠命令汉化 · 命令菜单本地化 · 插件简介翻译 · `/cmd-zh` · slash command descriptions in Chinese · localize the DSH command menu · translate DSH plugin descriptions · Chinese i18n for DeepSeek Harness.
+
 插件升级会把文件重新解包、翻译退回英文——这时再运行一次本插件即可恢复，且**不花 token**（译文有缓存）。
 
 ## 效果
