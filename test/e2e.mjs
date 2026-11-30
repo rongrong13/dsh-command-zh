@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { run } from '../index.js'
 
+const LF = String.fromCharCode(10)
 const sandbox = join(tmpdir(), `cmdzh-e2e-${String(Date.now())}`)
 const profile = join(sandbox, 'profile')
 const home = join(sandbox, 'home')
@@ -21,13 +22,15 @@ const zh = '示例插件：为本会话做一件事。'
 const file = join(pkgDir, 'index.js')
 writeFileSync(
   file,
-  `export function apply(ctx) {
-  ctx.get('commands').register({
-    name: 'demo',
-    description: '${en}',
-  })
-}
-`,
+  [
+    'export function apply(ctx) {',
+    "  ctx.get('commands').register({",
+    "    name: 'demo',",
+    `    description: '${en}',`,
+    '  })',
+    '}',
+    '',
+  ].join(LF),
 )
 
 let llmCalls = 0
@@ -71,13 +74,12 @@ function check(label, condition, detail) {
     return
   }
   failures += 1
-  console.log(`FAIL  ${label}${detail === undefined ? '' : `
-      ${detail}`}`)
+  console.log(`FAIL  ${label}${detail === undefined ? '' : LF + '      ' + detail}`)
 }
 
 console.log('第一次 apply（需要模型）')
 const first = await run(ctx, invocation)
-console.log(`  返回：${first.text.split(String.fromCharCode(10)).join(' | ')}`)
+console.log(`  返回：${first.text.split(LF).join(' | ')}`)
 check('成功', first.kind === 'success')
 check('调用了模型一次', llmCalls === 1, `llmCalls=${String(llmCalls)}`)
 check('文件已中文化', readFileSync(file, 'utf8').includes(`description: '${zh}'`))
@@ -126,7 +128,5 @@ const cacheFile = join(home, 'command-desc-zh', 'cache.json')
 check('缓存条目已清空', JSON.parse(readFileSync(cacheFile, 'utf8')).entries[en] === undefined)
 
 rmSync(sandbox, { recursive: true, force: true })
-console.log(failures === 0 ? '
-全部通过。' : `
-${String(failures)} 项失败。`)
+console.log(failures === 0 ? LF + '全部通过。' : LF + `${String(failures)} 项失败。`)
 process.exit(failures === 0 ? 0 : 1)

@@ -14,8 +14,9 @@ import {
   replaceInFile,
 } from '../index.js'
 
-const root = join(tmpdir(), `cmdzh-selftest-${String(Date.now())}`)
+const LF = String.fromCharCode(10)
 const BACKSLASH = String.fromCharCode(92)
+const root = join(tmpdir(), `cmdzh-selftest-${String(Date.now())}`)
 mkdirSync(join(root, 'pkg', 'lib'), { recursive: true })
 
 let failures = 0
@@ -25,8 +26,7 @@ function check(label, condition, detail) {
     return
   }
   failures += 1
-  console.log(`FAIL  ${label}${detail === undefined ? '' : `
-      ${detail}`}`)
+  console.log(`FAIL  ${label}${detail === undefined ? '' : LF + '      ' + detail}`)
 }
 
 const single = 'Magic Context: pressure, reclaim ledger, and pass state for this session.'
@@ -35,23 +35,15 @@ const escaped = "Force this session's pending drops to land on the next message.
 
 writeFileSync(
   join(root, 'pkg', 'lib', 'a.js'),
-  `export function apply() {
-  commands.register({ name: 'ctx-status', description: '${single}' })
-}
-`,
+  ['export function apply() {', `  commands.register({ name: 'ctx-status', description: '${single}' })`, '}', ''].join(LF),
 )
 writeFileSync(
   join(root, 'pkg', 'lib', 'b.js'),
-  `export const x = {
-  name: 'ccip',
-  description: "${double}",
-}
-`,
+  ['export const x = {', "  name: 'ccip',", `  description: "${double}",`, '}', ''].join(LF),
 )
 writeFileSync(
   join(root, 'pkg', 'lib', 'c.js'),
-  `export const y = { name: 'ctx-flush', description: '${escaped.split("'").join(BACKSLASH + "'")}' }
-`,
+  [`export const y = { name: 'ctx-flush', description: '${escaped.split("'").join(BACKSLASH + "'")}' }`, ''].join(LF),
 )
 
 console.log('indexDescriptions')
@@ -90,19 +82,11 @@ for (const name of ['a.js', 'b.js', 'c.js']) {
 }
 
 console.log('parseTranslation')
+const fenced = ['```json', '["甲","乙"]', '```'].join(LF)
 check('JSON 数组', JSON.stringify(parseTranslation('["甲","乙"]', 2)) === '["甲","乙"]')
-check(
-  '带代码围栏',
-  JSON.stringify(parseTranslation('```json
-["甲","乙"]
-```', 2)) === '["甲","乙"]',
-)
-check('多行 JSON', JSON.stringify(parseTranslation('[
-  "甲",
-  "乙"
-]', 2)) === '["甲","乙"]')
-check('行格式兜底', JSON.stringify(parseTranslation('1. 甲
-2. 乙', 2)) === '["甲","乙"]')
+check('带代码围栏', JSON.stringify(parseTranslation(fenced, 2)) === '["甲","乙"]')
+check('多行 JSON', JSON.stringify(parseTranslation(['[', '  "甲",', '  "乙"', ']'].join(LF), 2)) === '["甲","乙"]')
+check('行格式兜底', JSON.stringify(parseTranslation(['1. 甲', '2. 乙'].join(LF), 2)) === '["甲","乙"]')
 let threw = false
 try {
   parseTranslation('not a list', 2)
@@ -123,7 +107,5 @@ check('混合为假', isAsciiDescription('Mixed 中文 here') === false)
 check('空为假', isAsciiDescription('   ') === false)
 
 rmSync(root, { recursive: true, force: true })
-console.log(failures === 0 ? '
-全部通过。' : `
-${String(failures)} 项失败。`)
+console.log(failures === 0 ? LF + '全部通过。' : LF + `${String(failures)} 项失败。`)
 process.exit(failures === 0 ? 0 : 1)
