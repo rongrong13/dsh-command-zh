@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-command-zh
+      name: 'dsh-command-zh'
+      config: {}
