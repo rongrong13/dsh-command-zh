@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Command descriptions in Chinese",
+    "description": "Translates the slash-command descriptions of installed plugins into Chinese and writes them back into the plugin files, so the / menu reads in Chinese. Run again after a plugin upgrade restores the English text. It only rewrites description text and does not affect any other plugin or DSH feature.",
+    "detail": "docs/DETAIL.md"
+  }
+}
